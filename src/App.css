@@ -1180,3 +1180,164 @@
     min-height: 440px;
   }
 }
+
+/* ---------------------------------------------------------------- Auth & modal (RoomBook MVP) */
+.rb-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.rb-btn-sm {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.rb-btn-block {
+  width: 100%;
+}
+
+.rb-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rb-user .rb-avatar-btn {
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.rb-user-email {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.rb-role-badge {
+  padding: 3px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: var(--surface-container);
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.rb-role-badge.admin {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.rb-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(7, 22, 46, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.rb-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow-hover);
+}
+
+.rb-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.rb-modal-head h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.rb-modal-close {
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--slate);
+  cursor: pointer;
+}
+
+.rb-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.rb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.rb-field input,
+.rb-field select {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--surface-high);
+  background: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.rb-field input:focus,
+.rb-field select:focus {
+  outline: none;
+  border-color: var(--navy);
+}
+
+.rb-form-error {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fdecec;
+  border: 1px solid #f5c2c2;
+  color: #8a1f1f;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .rb-user-email {
+    display: none;
+  }
+  .rb-header-right {
+    gap: 8px;
+  }
+  .rb-role-badge {
+    display: none;
+  }
+}

@@ -1,7 +1,9 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { bookings, features, rooms } from "./data";
+import { AuthModal } from "./components/AuthModal";
+import { useAuth } from "./hooks/useAuth";
 import "./App.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -195,6 +197,9 @@ function App() {
   const [searchQuery, setSearchQuery] = useState("");
   const [notice, setNotice] = useState("");
   const [activeCardOffset, setActiveCardOffset] = useState(0);
+  const auth = useAuth();
+  const [authOpen, setAuthOpen] = useState(false);
+  const closeAuth = useCallback(() => setAuthOpen(false), []);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -361,17 +366,45 @@ function App() {
             >
               Đặt phòng ngay
             </button>
-            <button
-              type="button"
-              className="rb-avatar-btn"
-              title="RoomBook Team · Dự án lớp học"
-              onClick={() => navigateTo("learning")}
-            >
-              RB
-            </button>
+            {auth.user ? (
+              <div className="rb-user">
+                <span className="rb-avatar-btn" aria-hidden="true">
+                  {(auth.user.email ?? "?").slice(0, 2).toUpperCase()}
+                </span>
+                <span className="rb-user-email" title={auth.user.email ?? ""}>
+                  {auth.user.email}
+                </span>
+                <span className={`rb-role-badge ${auth.profile?.role ?? "student"}`}>
+                  {auth.profile?.role === "admin" ? "Admin" : "Sinh viên"}
+                </span>
+                <button
+                  type="button"
+                  className="rb-btn rb-btn-outline rb-btn-sm"
+                  onClick={() => void auth.signOut()}
+                >
+                  Đăng xuất
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="rb-btn rb-btn-outline"
+                disabled={auth.loading}
+                onClick={() => setAuthOpen(true)}
+              >
+                Đăng nhập
+              </button>
+            )}
           </div>
         </div>
       </header>
+
+      <AuthModal
+        open={authOpen}
+        onClose={closeAuth}
+        signIn={auth.signIn}
+        signUp={auth.signUp}
+      />
 
       <main className="rb-main">
         <div className="rb-container">
