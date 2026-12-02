@@ -1,0 +1,23 @@
+# T1 setup evidence — 2026-12-02T11:14:47+07:00
+
+## npm test
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns null when both variables are missing 1ms
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns null when one variable is missing 0ms
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns null for empty or whitespace values 0ms
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns trimmed url and key when both are present 0ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+
+## git status --short (sau khi tạo .env)
+ M .gitignore
+ M package-lock.json
+ M package.json
+ M vite.config.ts
+?? .env.example
+?? .mcp.json
+?? docs/evidence/
+?? src/lib/
+?? vercel.json
+
+## git check-ignore -v .env
+.gitignore:30:.env	.env

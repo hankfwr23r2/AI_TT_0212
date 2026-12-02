@@ -25,3 +25,8 @@ dist-ssr
 
 # Agent plugins (each machine installs its own copy)
 .agents/
+
+# Local env (never commit real keys)
+.env
+.env.*
+!.env.example
