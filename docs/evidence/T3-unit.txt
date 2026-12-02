@@ -1,0 +1,31 @@
+# T3 unit evidence — 2026-12-02T11:22:51+07:00  (TZ của test: America/Los_Angeles)
+
+ ✓ src/lib/bookingRules.test.ts > constants > match the spec 5ms
+ ✓ src/lib/bookingRules.test.ts > constants > tests run outside Asia/Ho_Chi_Minh 41ms
+ ✓ src/lib/bookingRules.test.ts > toHoChiMinhIso > formats a date + hour with the +07:00 offset 1ms
+ ✓ src/lib/bookingRules.test.ts > toHoChiMinhIso > maps 07:00 HCM to 00:00Z regardless of machine timezone 1ms
+ ✓ src/lib/bookingRules.test.ts > toHoChiMinhParts > converts UTC instants back to HCM date and hour 1ms
+ ✓ src/lib/bookingRules.test.ts > dayRangeHoChiMinh > covers [D 00:00+07, D+1 00:00+07) across a year boundary 1ms
+ ✓ src/lib/bookingRules.test.ts > getTodayHoChiMinh > uses the HCM calendar day, not the machine's 1ms
+ ✓ src/lib/bookingRules.test.ts > validateBookingInput > accepts a valid 3-hour booking on a future date 1ms
+ ✓ src/lib/bookingRules.test.ts > validateBookingInput > rejects a missing room or blank / too long title 1ms
+ ✓ src/lib/bookingRules.test.ts > validateBookingInput > rejects hours outside 07:00–21:00 1ms
+ ✓ src/lib/bookingRules.test.ts > validateBookingInput > rejects end <= start and more than 3 hours 1ms
+ ✓ src/lib/bookingRules.test.ts > validateBookingInput > rejects a past date and an hour already started today 0ms
+ ✓ src/lib/bookingRules.test.ts > validateBookingInput > accepts the next hour today, and the current hour at exactly HH:00:00 0ms
+ ✓ src/lib/bookingRules.test.ts > validateBookingInput > rejects malformed dates 0ms
+ ✓ src/lib/bookingRules.test.ts > hasBookingOverlap > allows adjacent bookings [09,10) and [10,11) 0ms
+ ✓ src/lib/bookingRules.test.ts > hasBookingOverlap > detects partial overlap with a multi-hour booking 0ms
+ ✓ src/lib/bookingRules.test.ts > hasBookingOverlap > ignores cancelled bookings and other rooms 0ms
+ ✓ src/lib/bookingRules.test.ts > hasBookingOverlap > compares instants, not strings (UTC vs +07:00) 0ms
+ ✓ src/lib/bookingRules.test.ts > mapSupabaseBookingError > maps Postgres codes to Vietnamese messages 0ms
+ ✓ src/lib/bookingRules.test.ts > mapSupabaseBookingError > falls back to a generic message 1ms
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns null when both variables are missing 3ms
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns null when one variable is missing 0ms
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns null for empty or whitespace values 1ms
+ ✓ src/lib/supabase.test.ts > readSupabaseConfig > returns trimmed url and key when both are present 2ms
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+
+## grep getter giờ local trong bookingRules.ts (kỳ vọng rỗng)
+(không có)
