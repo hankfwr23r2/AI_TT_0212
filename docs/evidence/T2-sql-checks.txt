@@ -1,0 +1,44 @@
+# T2 — Supabase DB checks (Task 2, issue #3)
+
+Project: RoomBook (ref dwvopbeflazwgtqcprdn, ap-northeast-1), Postgres 17
+Thời điểm: 2026-12-02 (giờ VN)
+Cách chạy: Supabase MCP `apply_migration` (name: roombook_schema) với supabase/migrations/20261202000001_roombook_schema.sql,
+           rồi `execute_sql` với supabase/tests/roombook_checks.sql (BEGIN … ROLLBACK).
+
+## Kết quả roombook_checks.sql — 29/29 PASS
+PASS C14 AUTH-01 got=3 expected=3
+PASS C1 BOOK-01 got=OK:1 expected=OK:1
+PASS C1b BOOK-01 got=00000000-0000-0000-0000-0000000000a1|student.a@roombook.test|active expected=(same)
+PASS C2 CONF-01 got=23P01 expected=23P01
+PASS C3a CONF-01 got=23P01 expected=23P01
+PASS C3b CONF-01 got=23P01 expected=23P01
+PASS C4 CONF-02 got=OK:1 expected=OK:1
+PASS C5 CONF-03 got=OK:1 expected=OK:1
+PASS C6a BOOK-03 got=23514 expected=23514   (09:30–10:30, giờ lẻ)
+PASS C6b BOOK-03 got=23514 expected=23514   (end = start)
+PASS C6c BOOK-03 got=23514 expected=23514   (4 giờ)
+PASS C6d BOOK-03 got=23514 expected=23514   (06:00 trước giờ mở)
+PASS C6e BOOK-03 got=23514 expected=23514   (đến 22:00)
+PASS C6f BOOK-03 got=23514 expected=23514   (title toàn khoảng trắng)
+PASS C7 AUTH-03 got=42501 expected=42501    (tự khai user_id người khác)
+PASS C8 CANC-02 got=OK:0 expected=OK:0      (B hủy lịch của A → 0 dòng)
+PASS C8b CANC-02 got=active expected=active
+PASS C9a CANC-04 got=42501 expected=42501   (sửa title)
+PASS C9b CANC-04 got=42501 expected=42501   (sửa giờ)
+PASS C16 CANC-04 got=42501 expected=42501   (ghi cancelled_by là người khác)
+PASS C10a CANC-01 got=OK:1 expected=OK:1
+PASS C10b CANC-01 got=cancelled|…a1|true expected=(same)
+PASS C10c CONF-05 got=OK:1 expected=OK:1    (đặt lại khung đã hủy)
+PASS C11 CANC-03 got=OK:1 expected=OK:1     (admin hủy lịch của B)
+PASS C11b CANC-03 got=…ad expected=…ad
+PASS C12 AUTH-04 got=42501 expected=42501   (student tự nâng role)
+PASS C12b AUTH-04 got=student expected=student
+PASS C13 AUTH-03 got=42501 expected=42501   (anon insert)
+PASS C15 D3 got=42501 expected=42501        (anon đọc bookings)
+
+## Sau ROLLBACK
+bookings=0, profiles=0, test_users=0, rooms=3  → không để lại dữ liệu test.
+
+## Advisors
+security: không có cảnh báo
+performance: INFO unused_index (bookings_user_id_idx, bookings_cancelled_by_idx) — bình thường khi chưa có dữ liệu.
